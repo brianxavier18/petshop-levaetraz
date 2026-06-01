@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-petneutral-50 text-petneutral-800 antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+/* Custom friendly scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-petneutral-100;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-petblue-200 rounded-md border-2 border-petneutral-100;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-petblue-400;
+}
+
+/* Route Trace Animation on SVG Map */
+.route-trail {
+  stroke-dasharray: 8;
+  animation: dashOffsetAnim 2.5s linear infinite;
+}
+@keyframes dashOffsetAnim {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.map-pet-carrier {
+  font-size: 26px;
+  transform-box: fill-box;
+  transform-origin: center;
+  offset-rotate: auto;
+  animation: driveCarrier 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes driveCarrier {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* Cute pulsing effects */
+.pulsing-border {
+  animation: pulseBorder 2s ease-in-out infinite;
+}
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(244, 114, 182, 0.3); }
+  50% { border-color: rgba(244, 114, 182, 0.8); }
+}
